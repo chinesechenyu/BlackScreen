@@ -1368,6 +1368,7 @@ namespace BlackScreenToggle
         private Label _lblSaveNotice;
         private Button _btnTest;
         private Button _btnOpenDir;
+        private Button _btnHotkey;
         private Icon _ownedIcon;
         private int _statusPillBaseY = 0;
         private int _cardTopY = 0;
@@ -1746,6 +1747,21 @@ namespace BlackScreenToggle
             };
             Controls.Add(_btnOpenDir);
 
+            _btnHotkey = CreateDarkButton(
+                "全局快捷键",
+                ClientSize.Width - pad - S(182) - S(12) - S(126) - S(12) - S(116),
+                y,
+                S(116),
+                S(38),
+                Color.FromArgb(30, 41, 59),
+                Color.FromArgb(125, 211, 252));
+            _btnHotkey.Click += (s, e) =>
+            {
+                using (var dlg = new HotkeySettingsForm())
+                    dlg.ShowDialog(this);
+            };
+            Controls.Add(_btnHotkey);
+
             // Bottom spacer so AutoScroll always leaves clean padding below buttons
             _bottomSpacer = new Panel
             {
@@ -1814,6 +1830,7 @@ namespace BlackScreenToggle
             _lblSaveNotice.Location = new Point(pad, barY + S(10));
             _btnTest.Location = new Point(availW - pad - _btnTest.Width, barY);
             _btnOpenDir.Location = new Point(_btnTest.Left - S(12) - _btnOpenDir.Width, barY);
+            if (_btnHotkey != null) _btnHotkey.Location = new Point(_btnOpenDir.Left - S(12) - _btnHotkey.Width, barY);
             if (_bottomSpacer != null)
             {
                 _bottomSpacer.Location = new Point(0, barY + S(56));
@@ -2214,6 +2231,16 @@ namespace BlackScreenToggle
                 else if (arg == "--test" || arg == "-t")
                 {
                     autoExitSeconds = 8;
+                }
+                else if (arg == "--hotkey-daemon")
+                {
+                    return HotkeyService.RunDaemon();
+                }
+                else if (arg == "--hotkey-stop")
+                {
+                    HotkeyService.StopDaemon();
+                    HotkeyService.SetAutoStart(false);
+                    return 0;
                 }
             }
 

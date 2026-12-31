@@ -13,6 +13,7 @@ if (-not (Test-Path $csc)) {
 
 $iconGenCs   = Join-Path $srcDir 'IconGen.cs'
 $blackCs     = Join-Path $srcDir 'BlackScreen.cs'
+$hotkeyCs    = Join-Path $srcDir 'HotkeySupport.cs'
 $blackIco    = Join-Path $srcDir 'BlackScreen.ico'
 $switchIco   = Join-Path $srcDir 'ModeSwitch.ico'
 $mainExe     = Join-Path $outDir '一键黑屏.exe'
@@ -32,7 +33,7 @@ Write-Host '[2/3] 正在编译 一键黑屏.exe ...' -ForegroundColor Cyan
     "/win32icon:$blackIco" `
     "/out:$mainExe" `
     /r:System.Windows.Forms.dll /r:System.Drawing.dll `
-    $blackCs
+    $blackCs $hotkeyCs
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '[3/3] 正在编译 黑屏设置.exe ...' -ForegroundColor Cyan
@@ -40,7 +41,7 @@ Write-Host '[3/3] 正在编译 黑屏设置.exe ...' -ForegroundColor Cyan
     "/win32icon:$switchIco" `
     "/out:$settingsExe" `
     /r:System.Windows.Forms.dll /r:System.Drawing.dll `
-    $blackCs
+    $blackCs $hotkeyCs
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '编译完成！输出目录:' $outDir -ForegroundColor Green
