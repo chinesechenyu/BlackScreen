@@ -7,7 +7,10 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Release](https://img.shields.io/github/v/release/chinesechenyu/BlackScreen)
 
-A portable, zero-dependency Windows utility designed for **remote desktop, Sunshine/Moonlight streaming, and macro decks**: **black out your physical monitors instantly while keeping the PC awake and remote sessions crystal clear.**
+A portable, zero-daemon Windows utility for **remote desktop, Sunshine/Moonlight streaming, and macro decks**.
+
+> **What it does in 15 seconds:**
+> Black out your physical monitors **instantly** while keeping the PC awake. Remote viewers (Parsec, RustDesk, TeamViewer, Sunshine/Moonlight) still see your **normal desktop** — and remote keystrokes will never wake your physical screens.
 
 ---
 
@@ -15,29 +18,43 @@ A portable, zero-dependency Windows utility designed for **remote desktop, Sunsh
 
 ![BlackScreen Settings](./docs/screenshots/ui-settings.png)
 
-## Two Modes
+## Section-by-Section Guide
 
-1. **Remote Privacy Blackout (Default — ideal for remote desktop & Sunshine/Moonlight)**
-   - Covers every display (multi-monitor & high-DPI aware) with a click-through blackout overlay marked `WDA_EXCLUDEFROMCAPTURE`.
-   - Remote viewers (Parsec, RustDesk, TeamViewer, AnyDesk, Sunshine/Moonlight) still see the full, normal desktop — and remote keystrokes won't wake your physical screens.
-   - Optionally enables Windows Do Not Disturb during blackout to prevent toast popups from peeking through.
-2. **True Monitor Power-Off (Ideal for SSH / idling / saving power)**
-   - Keeps the host awake, then powers down physical monitors after a 0.6s delay.
+### 1. Choose Blackout Mode
 
-## Wake Controls & Safety
+![Mode cards](./docs/screenshots/section1-modes.png)
 
-- Wake via **holding `Win` for 0.4s** (swallows the Start Menu trigger), **a custom recorded key**, or **any local physical key** (ignores injected remote input).
-- **Emergency escape**: Double-press `Esc` within 3 seconds (or run `一键黑屏.exe` again) to force-restore immediately.
-- **Dark settings UI** (`黑屏设置.exe`): switch modes, record wake keys, copy macro commands, and run an **8-second auto-restore safe test**.
-- **CLI flags**: `--switch`, `--privacy`, `--poweroff`, `--wake`, `--ui`.
+- **Remote Privacy Blackout (Default — ideal for remote desktop & streaming)**:
+  - Places a click-through, non-activating WDA_EXCLUDEFROMCAPTURE blackout overlay on every monitor (multi-monitor & high-DPI aware).
+  - Remote sessions stay crystal clear and never freeze; remote typing won't turn the local screens back on.
+  - *Note*: True pure black on OLED; faint backlight may remain on LCD/IPS.
+- **True Monitor Power-Off (Ideal for SSH / idling / max power saving)**:
+  - Keeps the PC awake and powers down physical displays after a 0.6s delay.
+  - *Note*: Any keyboard/mouse input (including remote input) wakes powered-off displays per Windows power management.
 
-## Quick Start & Build
+### 2. Wake Key Settings (Privacy Mode)
 
-Download prebuilt executables from **[Releases](https://github.com/chinesechenyu/BlackScreen/releases)**, or compile using PowerShell + built-in Windows .NET compiler:
+![Wake key settings](./docs/screenshots/section2-wake.png)
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\src\build.ps1
-```
+- **Hold Win for 0.4s (Default)**: Prevents accidental wakes and swallows the Start Menu trigger.
+- **Custom Recorded Key**: Bind any key (e.g., F12, Pause, ScrollLock) with optional 0.4s hold protection.
+- **Any Local Physical Key**: Still ignores injected remote input so remote typing stays dark.
+- **Auto Do Not Disturb**: Suppresses Windows toast notifications during blackout and restores your prior setting on exit.
+- **Emergency escape**: Double-press Esc within 3 seconds (or re-run 一键黑屏.exe) to force-restore immediately.
+
+### 3. Macro Binding & Safe Test
+
+![Macro commands and safe test](./docs/screenshots/section3-macro.png)
+
+- **One-click macro copy**: Copy paths/flags for Stream Deck, Ulanzi Studio, or hotkeys (--switch, --privacy, --poweroff, --wake, --ui).
+- **Safe Test (8s auto-restore)**: Test blackout safely with automatic restore after 8 seconds.
+- **Zero idle footprint**: All settings auto-save; 0 background processes when not actively blacked out.
+
+---
+
+## Download & Build
+
+Download 一键黑屏.exe and 黑屏设置.exe from **[Releases](https://github.com/chinesechenyu/BlackScreen/releases)**, or compile from source with powershell -ExecutionPolicy Bypass -File .\src\build.ps1.
 
 ## License
 
