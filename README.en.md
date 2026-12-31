@@ -1,5 +1,11 @@
 # BlackScreen (Windows One-Click Screen Off & Privacy Blackout)
 
+> [!IMPORTANT]
+> **⌨️ Global Keyboard Hotkey Binding (v1.1.0 New · Off by Default)**
+> No macro deck required! Bind **`Menu / AppsKey`**, `F1–F24`, `Pause`, or any non-alphanumeric single key, plus any `Ctrl / Alt / Shift / Win / Menu + key` combo. **Off by default (0 MB RAM / 0% CPU)** with an instant kill switch; existing macro/CLI usage stays 100% unchanged.
+> Settings: Click **全局快捷键** in the bottom bar of `黑屏设置.exe` · CLI: `--hotkey-daemon` / `--hotkey-stop`
+
+
 **[中文](./README.md) | [English](./README.en.md)**
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D4?logo=windows)
